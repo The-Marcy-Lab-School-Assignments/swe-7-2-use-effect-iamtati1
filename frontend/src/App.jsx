@@ -10,19 +10,29 @@ const defaultEntries = [
 ];
 
 const App = () => {
-  const [entries, setEntries] = useState(defaultEntries);
+  const [entries, setEntries] = useState([]);
 
-  const loadEntries = async () => {
+  const loadEntries = async () => { //calls my backend, gets all entries, updates state
+    const { data, error } = await fetchEntries();
 
-  };
+    if (error) {
+      console.error(error);
+      return;
+    }
+
+    setEntries(data);
+  }
+
+  useEffect(() => { // when the app first appears, go get entries from the server
+    loadEntries();
+  }, []);
 
   return (
     <main>
       <h1>My Journal</h1>
-      <EntryForm />
-      <EntryList />
+      <EntryForm loadEntries={loadEntries} />
+      <EntryList entries={entries} loadEntries={loadEntries} />
     </main>
   );
-};
-
+}
 export default App;

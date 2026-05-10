@@ -7,10 +7,6 @@ require('dotenv').config();
 // The pg library reads PGHOST, PGPORT, PGUSER, PGPASSWORD, PGDATABASE from the
 // environment automatically — no explicit config needed for local development.
 // In production, PG_CONNECTION_STRING overrides all of them.
-const pool = new Pool(
-  process.env.PG_CONNECTION_STRING
-    ? { connectionString: process.env.PG_CONNECTION_STRING }
-    : {}
-);
+const pool = new Pool();
 
 module.exports = pool;

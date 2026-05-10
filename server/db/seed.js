@@ -1,4 +1,13 @@
-const pool = require('./pool');
+require('dotenv').config();
+const { Pool } = require('pg');
+
+const pool = new Pool({
+  host: 'localhost',
+  port: 5432,
+  database: 'journal_db',
+  user: 'postgres',
+  password: ''
+});
 
 const seed = async () => {
   await pool.query('DROP TABLE IF EXISTS entries');
